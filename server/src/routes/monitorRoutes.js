@@ -1,8 +1,12 @@
 const router = require('express').Router();
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
+const { rateLimit } = require('express-rate-limit');
 const {
   createMonitor, getMonitors, getMonitor, updateMonitor, deleteMonitor,
 } = require('../controllers/monitorController');
+const {
+  checkNow, getChecks, getStats, getIncidents,
+} = require('../controllers/checkController');
 const { protect } = require('../middleware/auth');
 const validate = require('../middleware/validate');
 
@@ -16,6 +20,13 @@ const intervalRule = body('intervalMinutes')
   .isIn([1, 5, 10])
   .withMessage('Interval must be 1, 5 or 10 minutes')
   .toInt();
+
+// "check now" makes an outbound request, so it gets its own limit
+const checkNowLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 10,
+  message: { success: false, message: 'Too many manual checks, try again in a minute' },
+});
 
 router.use(protect); // every monitor route needs a logged-in user
 
@@ -37,5 +48,10 @@ router.route('/:id')
     updateMonitor
   )
   .delete([idRule], validate, deleteMonitor);
+
+router.post('/:id/check', checkNowLimiter, [idRule], validate, checkNow);
+router.get('/:id/checks', [idRule, query('limit').optional().isInt({ min: 1, max: 500 })], validate, getChecks);
+router.get('/:id/stats', [idRule, query('range').optional().isIn(['24h', '7d', '30d'])], validate, getStats);
+router.get('/:id/incidents', [idRule], validate, getIncidents);
 
 module.exports = router;
