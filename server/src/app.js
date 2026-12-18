@@ -2,8 +2,9 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const authRoutes = require('./routes/authRoutes');
+const monitorRoutes = require('./routes/monitorRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -22,7 +23,7 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 app.use('/api/auth', authLimiter, authRoutes);
-
+app.use('/api/monitors', monitorRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
