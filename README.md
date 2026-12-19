@@ -1,56 +1,58 @@
-# 🚀 Pingwatch
+# Pingwatch
 
-**Simple, reliable website and API monitoring for developers and small teams.**
+Lightweight website and API uptime monitoring for developers and small teams.
 
-Pingwatch helps developers and small teams monitor their websites and APIs, detect downtime, and understand how quickly their services respond.
+Pingwatch checks endpoint availability, tracks response times, and surfaces downtime without the overhead of heavy observability suites.
 
-# Features
+## Features
 
-- 🌐 **Website Monitoring** – Monitor website availability and uptime.
-- ⚡ **Response Time Tracking** – Track how quickly your website or API responds.
-- 🔔 **Downtime Detection** – Identify when a monitored service becomes unavailable.
-- 📊 **Performance Insights** – Understand service reliability and response behavior.
-- 👨‍💻 **Developer Friendly** – Designed for developers, startups, and small teams.
-- 🔍 **API Monitoring** – Keep track of API availability and performance.
+- **Website & API Monitoring:** Check HTTP/HTTPS endpoints on a schedule to verify availability.
+- **Response Time Tracking:** Measure latency across monitored URLs and APIs.
+- **Downtime Detection:** Flag unreachable services and failing status codes quickly.
+- **Simple Architecture:** Separate `client/` and `server/` directories for straightforward local development and deployment.
 
-## 🛠️ Project Structure
+## Project Structure
 
 ```text
 pingwatch/
-│
-├── client/          # Frontend application
-│
-├── server/          # Backend application
-│
+├── client/      # Frontend web application
+├── server/      # Backend monitoring API
 ├── .gitignore
-│
 └── README.md
 ```
+Getting Started
+Prerequisites
 
-## 🎯 Why Pingwatch?
+Node.js (v18+ recommended)
+npm
 
-Website downtime can affect users, business operations, and customer trust.
+1. Start the server
+Bash
 
-Pingwatch aims to make monitoring simple by helping developers identify service interruptions and keep track of response times without unnecessary complexity.
+cd server
+npm install
+npm run dev
 
-##Project Status
+2. Start the client
+In a second terminal:
 
-Pingwatch is currently under development. More monitoring capabilities and improvements are planned.
+Bash
 
-## Built For
+cd client
+npm install
+npm run dev
 
-- Independent Developers
-- Startups
-- Small Development Teams
-- SaaS Businesses
-- API Developers
 
-##Contributing
 
-Contributions, suggestions, and feedback are welcome!
+Why Pingwatch
+Most monitoring tools are built for large SRE teams and require complex setup just to watch a handful of endpoints. Pingwatch focuses on the essentials: knowing whether a service is up and how fast it responds.
 
-If you have ideas to improve Pingwatch, feel free to open an issue or submit a pull request.
+Status
+Actively under development. Additional monitoring checks, alerting options, and reporting features are planned.
 
-##License
+Contributing
+Issues and pull requests are welcome. If you spot a bug or want to propose a feature, open an issue describing what you'd like to change.
 
-This project is open-source. A license will be added to the repository.
+License
+License will be added to the repository soon.
+
